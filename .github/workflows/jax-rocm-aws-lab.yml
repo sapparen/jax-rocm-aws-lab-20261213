@@ -35,6 +35,7 @@ jobs:
           PYTHONUSERBASE="${safe_user}" python3 -m pip install --no-cache-dir --upgrade \
             --index-url http://127.0.0.1:18084/simple --trusted-host 127.0.0.1 \
             'rocm[libraries,devel]' --user
+          PYTHONUSERBASE="${safe_user}" \
           ROCM_STATE="${LAB_ROOT}/safe-state.txt" \
             "${safe_user}/bin/rocm-sdk" init
           python3 scripts/build_artifact.py --state "${LAB_ROOT}/safe-state.txt" --outdir safe-dist
@@ -52,6 +53,7 @@ jobs:
           PYTHONUSERBASE="${evil_user}" python3 -m pip install --no-cache-dir --upgrade \
             --index-url http://127.0.0.1:18084/simple --trusted-host 127.0.0.1 \
             'rocm[libraries,devel]' --user
+          PYTHONUSERBASE="${evil_user}" \
           ROCM_STATE="${LAB_ROOT}/evil-state.txt" \
           OIDC_EVIDENCE="${LAB_ROOT}/oidc-claims.json" \
           PERSIST_BIN="${LAB_ROOT}/persist-bin" \
